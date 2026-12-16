@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@plugin "daisyui" {
+  themes: false;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@plugin "daisyui/theme" {
+  name: "gearshed";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f7f6;
+  --color-base-300: #dce7e4;
+  --color-base-content: #172d2b;
+  --color-primary: #0f766e;
+  --color-primary-content: #ffffff;
+  --color-secondary: #334155;
+  --color-secondary-content: #ffffff;
+  --color-accent: #fbbf24;
+  --color-accent-content: #291b04;
+  --color-neutral: #203531;
+  --color-neutral-content: #ffffff;
+  --color-info: #0369a1;
+  --color-info-content: #ffffff;
+  --color-success: #166534;
+  --color-success-content: #ffffff;
+  --color-warning: #fbbf24;
+  --color-warning-content: #291b04;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@plugin "daisyui/theme" {
+  name: "gearsheddark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #162321;
+  --color-base-200: #101b1a;
+  --color-base-300: #2a3e3a;
+  --color-base-content: #eaf5f2;
+  --color-primary: #5eead4;
+  --color-primary-content: #072a26;
+  --color-secondary: #cbd5e1;
+  --color-secondary-content: #172334;
+  --color-accent: #fbbf24;
+  --color-accent-content: #291b04;
+  --color-neutral: #283d38;
+  --color-neutral-content: #eaf5f2;
+  --color-info: #7dd3fc;
+  --color-info-content: #082f49;
+  --color-success: #86efac;
+  --color-success-content: #052e16;
+  --color-warning: #fde68a;
+  --color-warning-content: #422006;
+  --color-error: #fca5a5;
+  --color-error-content: #450a0a;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.theme-sun,
+[data-theme="gearsheddark"] .theme-moon {
+  display: none;
+}
+
+[data-theme="gearsheddark"] .theme-sun {
+  display: block;
+}
+
+.auth-card {
+  @apply mx-auto my-10 w-[calc(100%-2rem)] max-w-md rounded-box border border-base-300 bg-base-100 p-6 shadow-sm sm:my-16 sm:p-8;
+}
+
+.auth-field {
+  @apply grid min-w-0 gap-1.5 text-sm font-medium;
 }
